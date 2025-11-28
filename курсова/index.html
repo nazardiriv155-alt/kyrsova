@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Онлайн Журнал Читання</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        
+        <header class="app-header">
+            <h1>📚 Мій Журнал Читання</h1>
+        </header>
+
+        <section class="card form-section">
+            <h2>✍️ Додати/Редагувати Книгу</h2>
+            
+            <form id="reading-form">
+                <input type="hidden" id="entry-id" value="">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Назва Книги:</label>
+                        <input type="text" id="title" required>
+                        <div class="error-message" id="error-title"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="author">Автор:</label>
+                        <input type="text" id="author" required>
+                        <div class="error-message" id="error-author"></div>
+                    </div>
+                </div>
+
+                <div class="form-row four-columns">
+                    <div class="form-group">
+                        <label for="pages">К-ть сторінок:</label>
+                        <input type="number" id="pages" required min="1">
+                        <div class="error-message" id="error-pages"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="rating">Оцінка (1-5):</label>
+                        <select id="rating">
+                            <option value="0">⭐ Не оцінено</option>
+                            <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                            <option value="4">⭐⭐⭐⭐ 4</option>
+                            <option value="3">⭐⭐⭐ 3</option>
+                            <option value="2">⭐⭐ 2</option>
+                            <option value="1">⭐ 1</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Статус:</label>
+                        <select id="status" required>
+                            <option value="Планую">⏳ Планую</option>
+                            <option value="Читаю">📖 Читаю</option>
+                            <option value="Прочитано">✅ Прочитано</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="startDate">Дата Початку:</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group third-column">
+                        <label for="finishDate">Дата Завершення:</label>
+                        <input type="date" id="finishDate">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="btn btn-primary">💾 Зберегти Запис</button>
+                    <button type="button" id="clear-btn" class="btn btn-secondary">🗑️ Очистити Форму</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card table-section">
+            <h2>📊 Мої Книги</h2>
+            
+            <div class="table-toolbar">
+                <button id="import-btn" class="btn btn-import">📥 Імпорт (JSON)</button>
+                <button id="export-btn" class="btn btn-export">📤 Експорт (JSON)</button>
+            </div>
+
+            <div class="table-responsive">
+                <table id="reading-table">
+                    <thead>
+                        <tr>
+                            <th>Назва</th>
+                            <th>Автор</th>
+                            <th>Сторінок</th>
+                            <th>Оцінка</th>
+                            <th>Статус</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reading-list">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
